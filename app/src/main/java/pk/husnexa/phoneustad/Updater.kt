@@ -44,7 +44,7 @@ object Updater {
     /** The update found earlier, if this phone does not have it yet. */
     fun waiting(c: Context): Release? {
         val p = prefs(c)
-        val r = Release.of(p.getString("tag", "")!!, p.getString("url", "")!!, p.getLong("size", 0), p.getString("sha", null), BuildConfig.UPDATE_FILES)
+        val r = Release.of(p.getString("tag", "")!!, p.getString("url", "")!!, p.getLong("size", 0), p.getString("sha", null), BuildConfig.UPDATE_FILES.split(' '))
         return r?.takeIf { Release.isNewer(it.version, BuildConfig.VERSION_NAME) }
     }
 

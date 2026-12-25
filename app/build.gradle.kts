@@ -14,10 +14,11 @@ android {
         targetSdk = 35
         // For testing an update: -PtestCode=3 -PtestName=0.3 -PtestServer=http://10.0.2.2:8123/
         val server = findProperty("testServer") as String?
-        versionCode = (findProperty("testCode") as String?)?.toInt() ?: 10
-        versionName = findProperty("testName") as String? ?: "0.10"
-        buildConfigField("String", "UPDATE_API", "\"${server?.plus("latest") ?: "https://api.github.com/repos/Husnexa/Phone-Ustad/releases/latest"}\"")
-        buildConfigField("String", "UPDATE_FILES", "\"${server ?: "https://github.com/Husnexa/Phone-Ustad/releases/download/"}\"")
+        versionCode = (findProperty("testCode") as String?)?.toInt() ?: 11
+        versionName = findProperty("testName") as String? ?: "0.11"
+        buildConfigField("String", "UPDATE_API", "\"${server?.plus("latest") ?: "https://api.github.com/repos/Husnexa/Phone-Ustad-Android/releases/latest"}\"")
+        // Up to 0.10 the project was called Phone-Ustad.
+        buildConfigField("String", "UPDATE_FILES", "\"${server ?: "https://github.com/Husnexa/Phone-Ustad-Android/releases/download/ https://github.com/Husnexa/Phone-Ustad/releases/download/"}\"")
         manifestPlaceholders["plainHttp"] = (server != null).toString()
     }
     // The release key is kept outside the project. Without it, a release build comes out unsigned.

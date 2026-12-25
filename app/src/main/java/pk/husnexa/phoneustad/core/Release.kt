@@ -8,10 +8,11 @@ data class Release(val version: String, val url: String, val size: Long, val sha
         private val shaShape = Regex("sha256:([0-9a-f]{64})")
         private val fileShape = Regex("[A-Za-z0-9._/-]{1,200}\\.apk")
 
-        /** [files] is the only place a file may come from. */
-        fun of(tag: String, url: String, size: Long, digest: String?, files: String): Release? {
+        /** [places]: the only addresses a file may come from. */
+        fun of(tag: String, url: String, size: Long, digest: String?, places: List<String>): Release? {
             val version = versionShape.matchEntire(tag)?.groupValues?.get(1) ?: return null
-            if (!url.startsWith(files, ignoreCase = true) || !fileShape.matches(url.drop(files.length)) || ".." in url) return null
+            val files = places.firstOrNull { url.startsWith(it, ignoreCase = true) } ?: return null
+            if (!fileShape.matches(url.drop(files.length)) || ".." in url) return null
             if (size !in 1..MAX_SIZE) return null
             return Release(version, url, size, digest?.let { shaShape.matchEntire(it)?.groupValues?.get(1) ?: return null })
         }

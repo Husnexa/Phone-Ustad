@@ -10,12 +10,14 @@ class CoreTest {
     }
     @Test fun updateOnlyFromTheExpectedPlace() {
         val f = "https://github.com/a/b/releases/download/"
+        val old = "https://github.com/a/old/releases/download/"; val at = listOf(f, old)
         val sum = "sha256:" + "a".repeat(64)
-        assertEquals("1.2", Release.of("v1.2", f + "v1.2/x.apk", 10, sum, f)!!.version)
+        assertEquals("1.2", Release.of("v1.2", f + "v1.2/x.apk", 10, sum, at)!!.version)
+        assertNotNull(Release.of("v1.2", old + "v1.2/x.apk", 10, sum, at))
         for (bad in listOf("https://evil.example/x.apk", "http://github.com/a/b/releases/download/v1/x.apk", f + "../../../c/d/x.apk", f + "v1/x.exe", f + "v1/x.apk?y=.apk"))
-            assertNull(bad, Release.of("v1.2", bad, 10, sum, f))
-        assertNull(Release.of("latest", f + "x.apk", 10, sum, f)); assertNull(Release.of("v1", f + "x.apk", 0, sum, f))
-        assertNull(Release.of("v1", f + "x.apk", Release.MAX_SIZE + 1, sum, f)); assertNull(Release.of("v1", f + "x.apk", 10, "sha256:zz", f))
+            assertNull(bad, Release.of("v1.2", bad, 10, sum, at))
+        assertNull(Release.of("latest", f + "x.apk", 10, sum, at)); assertNull(Release.of("v1", f + "x.apk", 0, sum, at))
+        assertNull(Release.of("v1", f + "x.apk", Release.MAX_SIZE + 1, sum, at)); assertNull(Release.of("v1", f + "x.apk", 10, "sha256:zz", at))
     }
     @Test fun everyTopicHasLessonsAndEveryLessonHasSteps() {
         for (p in Topic.entries) assertTrue(p.name, p.lessons.isNotEmpty())

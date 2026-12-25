@@ -11,14 +11,14 @@ Someone in the family can also speak lessons in their own voice and send them.
 
 ## Download
 
-Get **[`Phone-Ustad.apk`](https://github.com/Husnexa/Phone-Ustad/releases/latest/download/Phone-Ustad.apk)**, open it on
+Get **[`Phone-Ustad.apk`](https://github.com/Husnexa/Phone-Ustad-Android/releases/latest/download/Phone-Ustad.apk)**, open it on
 the phone and allow installing from that source (Android asks once). Free, no account, no ads. Made for Android 8 and newer.
 
 ### Download by QR code
 
 Point the phone's camera at this code. It always gives the newest version.
 
-<p align="center"><a href="https://github.com/Husnexa/Phone-Ustad/releases/latest/download/Phone-Ustad.apk"><img src="docs/qr.png" width="220" alt="QR code that downloads the newest Phone Ustad app"></a></p>
+<p align="center"><a href="https://github.com/Husnexa/Phone-Ustad-Android/releases/latest/download/Phone-Ustad.apk"><img src="docs/qr.png" width="220" alt="QR code that downloads the newest Phone Ustad app"></a></p>
 
 ### Updates
 
@@ -72,7 +72,7 @@ what is not in the list. Phone settings cannot be taught by the family, because 
 
 This is an early version. It was run on Android emulators (9, 13 and 15), not yet on many real phones or in a logged-in WhatsApp.
 Phone, camera, gallery and settings apps differ between brands, so a button can look a little different from the picture.
-If a step does not fit your phone, please [open an issue](https://github.com/Husnexa/Phone-Ustad/issues) with the phone's model.
+If a step does not fit your phone, please [open an issue](https://github.com/Husnexa/Phone-Ustad-Android/issues) with the phone's model.
 
 ## Technical details
 
@@ -100,16 +100,16 @@ speakers have not read them yet, and Saraiki, Pashto and Sindhi need that most. 
 ### Releases
 
 The app asks GitHub once a day for the latest release of
-`Husnexa/Phone-Ustad` and shows a notice. A release needs a tag such as `v0.10`, a higher `versionCode`, and one
+`Husnexa/Phone-Ustad-Android` and shows a notice. A release needs a tag such as `v0.11`, a higher `versionCode`, and one
 `.apk` signed with the same key as before; anything else is refused. Name it exactly `Phone-Ustad.apk`: the QR code points to that name. To test against a local server, build with
-`-PtestCode=11 -PtestName=1.0 -PtestServer=http://10.0.2.2:8123/`.
+`-PtestCode=12 -PtestName=1.0 -PtestServer=http://10.0.2.2:8123/`.
 
 For a release, run `./gradlew :app:assembleRelease`. It is signed when `Awaz-Guide-Key/key.properties` (file, alias,
 password) and the key are in the user's home folder. They never belong in this repository.
 
 ## Support
 
-Questions, problems, ideas or a better translation: email **[support@husnexa.pk](mailto:support@husnexa.pk)** or [open an issue](https://github.com/Husnexa/Phone-Ustad/issues).
+Questions, problems, ideas or a better translation: email **[support@husnexa.pk](mailto:support@husnexa.pk)** or [open an issue](https://github.com/Husnexa/Phone-Ustad-Android/issues).
 
 ## License
 

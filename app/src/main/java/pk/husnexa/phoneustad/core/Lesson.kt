@@ -1,9 +1,8 @@
 package pk.husnexa.phoneustad.core
 
 /** The parts of the phone that can be taught. Bank, payment and shop apps are left out on purpose. Names go into guide files: never rename. */
-enum class Topic(val sign: String) {
-    PHONE("📞"), CONTACTS("👤"), WHATSAPP("💬"), SMS("✉️"), CAMERA("📷"), GALLERY("🖼️"),
-    YOUTUBE("▶️"), INTERNET("🌐"), MAPS("📍"), CLOCK("⏰"), CALCULATOR("🧮"), SETTINGS("⚙️");
+enum class Topic {
+    PHONE, CONTACTS, WHATSAPP, SMS, CAMERA, GALLERY, YOUTUBE, INTERNET, MAPS, CLOCK, CALCULATOR, SETTINGS;
 
     val lessons get() = Lesson.entries.filter { it.topic == this }
 }

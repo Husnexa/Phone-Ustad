@@ -4,14 +4,12 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.*
-import pk.husnexa.phoneustad.core.Topic
+import pk.husnexa.phoneustad.core.*
 
-/** Which apps belong to a topic. A guide works only in those; everything else, banking apps included, is out of reach. */
+/** Which apps belong to a topic. */
 object Apps {
-    private const val STANDIN = "pk.husnexa.phoneustad.standin"
-
     private fun fixed(t: Topic) = when (t) {
-        Topic.WHATSAPP -> listOf("com.whatsapp", "com.whatsapp.w4b") + if (BuildConfig.DEBUG) listOf(STANDIN) else emptyList()
+        Topic.WHATSAPP -> listOf("com.whatsapp", "com.whatsapp.w4b")
         Topic.YOUTUBE -> listOf("com.google.android.youtube")
         Topic.MAPS -> listOf("com.google.android.apps.maps")
         Topic.INTERNET -> listOf("com.android.chrome", "com.sec.android.app.sbrowser")
@@ -48,27 +46,31 @@ object Apps {
         return (listOfNotNull(own) + fixed(t)).firstOrNull { installed(c, it) }
     }
 
-    /** Calls and contacts, and camera and photos, lead into each other. */
-    fun allowed(c: Context, t: Topic): Set<String> {
-        val also = when (t) {
-            Topic.PHONE -> listOf(Topic.CONTACTS); Topic.CONTACTS -> listOf(Topic.PHONE)
-            Topic.CAMERA -> listOf(Topic.GALLERY); Topic.GALLERY -> listOf(Topic.CAMERA)
-            else -> emptyList()
-        }
-        val calls = if (t == Topic.PHONE || t == Topic.CONTACTS) listOf("com.samsung.android.incallui", "com.android.incallui") else emptyList()
-        return (listOf(t) + also).flatMap { fixed(it) + listOfNotNull(main(c, it)) }.toSet() + calls
+    /** Some apps take every box of other apps off their pages, and Android does not tell when. It does tell which apps are allowed to. */
+    fun hidesBoxes(c: Context, t: Topic): Boolean {
+        val pkg = main(c, t) ?: return false
+        return listOf("HIDE_OVERLAY_WINDOWS", "HIDE_NON_SYSTEM_OVERLAY_WINDOWS").any { c.packageManager.checkPermission("android.permission.$it", pkg) == android.content.pm.PackageManager.PERMISSION_GRANTED }
     }
 
-    /** Opens the app. [fresh]: at its first screen, so teaching and learning start from the same place. */
-    fun open(c: Context, t: Topic, fresh: Boolean = true): Boolean {
+    /** Every brand puts these pages elsewhere in its settings. Android can open them directly. */
+    private fun page(l: Lesson) = when (l) {
+        Lesson.WIFI -> Settings.ACTION_WIFI_SETTINGS
+        Lesson.TEXT_SIZE, Lesson.BRIGHTNESS -> Settings.ACTION_DISPLAY_SETTINGS
+        Lesson.RING_SOUND -> Settings.ACTION_SOUND_SETTINGS
+        Lesson.BLUETOOTH -> Settings.ACTION_BLUETOOTH_SETTINGS
+        else -> null
+    }
+
+    /** Opens the app at its first screen, where the lesson begins. */
+    fun open(c: Context, l: Lesson): Boolean {
+        page(l)?.let { return try { c.startActivity(Intent(it).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)); true } catch (_: Exception) { false } }
+        val t = l.topic
         val pkg = main(c, t) ?: return false
         // On some phones calls and contacts are one app; its icon does not say which of the two opens.
         val shared = t == Topic.PHONE && pkg == main(c, Topic.CONTACTS) || t == Topic.CONTACTS && pkg == main(c, Topic.PHONE)
         val i = (if (shared) null else c.packageManager.getLaunchIntentForPackage(pkg)) ?: question(t)?.setPackage(pkg) ?: return false
         return try {
-            c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or if (fresh) Intent.FLAG_ACTIVITY_CLEAR_TASK else 0)); true
+            c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)); true
         } catch (_: Exception) { false }
     }
-
-    fun version(c: Context, t: Topic) = main(c, t)?.let { p -> try { "$p ${c.packageManager.getPackageInfo(p, 0).versionName}" } catch (_: Exception) { p } } ?: "✗"
 }

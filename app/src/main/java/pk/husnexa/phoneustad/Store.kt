@@ -24,9 +24,9 @@ object Store {
         try { file(c, slot).takeIf { it.exists() }?.let { GuideFile.read(it.readBytes()) } } catch (_: Exception) { null } ?: emptyList()
     fun load(c: Context, slot: String, l: Lesson) = loadAll(c, "$slot-${l.name}").singleOrNull()?.takeIf { it.lesson == l }
 
-    /** What there is to learn from: the guide that was sent, else the one made on this phone. */
-    fun forLearning(c: Context, l: Lesson) = load(c, RECEIVED, l) ?: load(c, MINE, l)
-    fun canLearn(c: Context, l: Lesson) = has(c, RECEIVED, l) || has(c, MINE, l)
+    /** Where the lesson in a family member's voice is: the one that was sent, else the one made on this phone. */
+    fun family(c: Context, l: Lesson) = listOf(RECEIVED, MINE).firstOrNull { load(c, it, l) != null }
+    fun canLearn(c: Context, l: Lesson) = Ready.of(l) != null || family(c, l) != null
 
     /** Files the opened guides under their lessons. */
     fun accept(c: Context): List<Lesson> {
@@ -45,27 +45,4 @@ object Store {
             tmp.renameTo(file(c, slot))
         } catch (_: java.io.IOException) { tmp.delete(); false } catch (_: OutOfMemoryError) { tmp.delete(); false }
     }
-
-    private fun reportFile(c: Context) = File(c.filesDir, "report.txt")
-    fun report(c: Context): String? = reportFile(c).takeIf { it.exists() }?.readText()
-
-    fun name(c: Context, s: Step): String = when {
-        s.kind == Kind.CHOOSE -> c.getString(R.string.choose_name)
-        s.clues?.concept != null -> Lang.name(c, s.clues.concept)
-        else -> c.getString(R.string.button_unknown)
-    }
-
-    /** Short signs instead of sentences, so that whoever gets the screenshot can read it in any language. */
-    fun saveReport(c: Context, g: Guide, p: Player) = try { reportFile(c).writeText("${Lang.topic(c, g.lesson.topic)} · ${Lang.lesson(c, g.lesson)}\n${Apps.version(c, g.lesson.topic)}\n\n" + g.steps.withIndex().joinToString("\n\n") { (i, s) ->
-        val r = p.report[i]
-        val found = when {
-            s.kind == Kind.CHOOSE -> "–"
-            r.byId && r.byName -> "✓ ID + name"
-            r.byId -> "✓ ID"
-            r.byName -> "✓ name"
-            else -> "✗"
-        }
-        val how = when (r.how) { How.TAPPED -> "tap"; How.SCREEN_CHANGED -> "next screen"; How.SAID_DONE -> "said done"; How.WAITING -> "…" }
-        "${i + 1}. ${name(c, s)}\n" + if (!r.reached) "✗ not reached" else "$found · $how" + if (r.lostOnce) " · lost for a while" else ""
-    }) } catch (_: java.io.IOException) {}
 }

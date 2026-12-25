@@ -186,8 +186,6 @@ object Updater {
     /** Android closes the app to replace it, so without this it would seem to have vanished. */
     fun tellUpdated(c: Context) = show(c, say(c, R.string.updated), "", "home")
 
-    /** Recording ended by itself while the person was elsewhere. */
-    fun tellStopped(c: Context, l: pk.husnexa.phoneustad.core.Lesson) = show(c, say(c, R.string.rec_stopped), "", "mine", l.name)
 
     private fun show(c: Context, title: String, text: String, page: String, lesson: String? = null) {
         val nm = c.getSystemService(NotificationManager::class.java)

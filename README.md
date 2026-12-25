@@ -1,13 +1,13 @@
 # Phone Ustad
 
-Android app that helps a parent or grandparent learn the phone in a family member's own voice.
+Android app that teaches a parent or grandparent to use the phone, one thing at a time, with voice and pictures.
 **Developed by M. Husnan**
 
-You do a phone task once and speak each step. Phone Ustad turns it into a small guide file that you send, for
-example by WhatsApp. On the other phone the real app opens, a ring shows the button to press and your voice explains it.
-The learner presses everything themselves; the app never presses anything.
+Install it, choose what you want to learn and press start. The real app opens, a green box says and shows which button to
+press, and "Done, next" goes on to the next step. The learner presses everything themselves; the app never presses anything.
+Someone in the family can also speak lessons in their own voice and send them.
 
-<p align="center"><img src="docs/screenshots/demo.gif" alt="A ring shows the Alarm button, then the plus button, then the app says well done" width="300"></p>
+<p align="center"><img src="docs/screenshots/demo.gif" alt="A green box shows the alarm sign and says what to press, step by step, until the app says well done" width="300"></p>
 
 ## Download
 
@@ -25,23 +25,30 @@ Point the phone's camera at this code. It always gives the newest version.
 The app looks for a new version once a day, shows a notice, and installs it from inside the app
 (**Language, colour, update**). Android asks before installing.
 
+**Coming from 0.9?** That version used Android's accessibility permission, and some bank apps refuse to run beside such
+apps. The new version does not have it at all. Android can keep the old entry in its list after the update; the app then
+shows a note on its first page: open the app settings, press "Force stop" once, and open Phone Ustad again.
+
 ## How it works
 
-1. **Teach:** choose a lesson, speak, press the button, and repeat for each step.
-2. **Send:** listen to the steps, then share the guide file.
-3. **Learn:** open the file on the other phone and follow the ring and the voice.
+**I want to learn:** choose a part of the phone, then a lesson, then **Start**. The voice speaks each step and the box shows
+the words and a picture of the button. The box can be moved up or down, and "Listen again" repeats the step.
 
-Both phones need the app, and Android's accessibility permission for it. The app explains how to turn it on.
+**I want to teach:** choose a lesson, press **Speak**, say what to do, press **Stop**, and press the real button yourself.
+Repeat for each step, then send the lesson, for example by WhatsApp. On the other phone it appears next to the app's own lesson
+as **With your family's voice**.
+
+The app needs one permission, to show its box on top of other apps. The microphone is asked for only by someone who wants to teach.
 
 ## Screenshots
 
-| First page | What to teach | Recording a step |
+| First page | What to learn | Lessons |
 |---|---|---|
-| <img src="docs/screenshots/home.png" width="240" alt="First page"> | <img src="docs/screenshots/parts.png" width="240" alt="List of phone parts"> | <img src="docs/screenshots/record.png" width="240" alt="Red bar while recording"> |
+| <img src="docs/screenshots/home.png" width="240" alt="First page"> | <img src="docs/screenshots/parts.png" width="240" alt="List of phone parts with pictures"> | <img src="docs/screenshots/lessons.png" width="240" alt="List of WhatsApp lessons with pictures"> |
 
-| Check and send | The ring shows the button | Finished |
+| A step of a lesson | Speaking a lesson | Finished |
 |---|---|---|
-| <img src="docs/screenshots/review.png" width="240" alt="Steps with listen and remove buttons"> | <img src="docs/screenshots/ring.png" width="240" alt="Ring and arrow on the Alarm button"> | <img src="docs/screenshots/done.png" width="240" alt="Well done message"> |
+| <img src="docs/screenshots/step.png" width="240" alt="Green box with the picture and words of a step"> | <img src="docs/screenshots/record.png" width="240" alt="Red box with speak and finish buttons"> | <img src="docs/screenshots/done.png" width="240" alt="Well done message"> |
 
 | Urdu, dark | Roman Urdu |
 |---|---|
@@ -50,61 +57,42 @@ Both phones need the app, and Android's accessibility permission for it. The app
 ## What it teaches
 
 12 parts of the everyday phone: calls, contacts, WhatsApp, SMS, camera, photos, YouTube, internet, maps, clock, calculator
-and phone settings. There are 42 lessons, with "something else" for anything not in the list. The app
-brings no ready-made guides: the family records them, and can send one or all of them in a single file.
+and phone settings, with 30 ready lessons. The family can speak any of these in their own voice, and "something else" for
+what is not in the list. Phone settings cannot be taught by the family, because Android hides the box there.
 
 ## Privacy
 
-- Guides and voices stay on the phone until you share them yourself. Internet is used only to look for and fetch updates from GitHub.
-- Typed text, messages, contact names and screenshots are never stored. Your own recorded voice is, so do not say private things in it.
-- Banking and shop apps are not in the list. Recording and playing stop on password and payment screens.
+- The app cannot see the screen. It has no accessibility permission and does not read other apps, messages, contacts or photos.
+- The microphone is on only between "Speak" and "Stop", while a lesson is made. It stops by itself when the real button is pressed or a call comes.
+- Your spoken lessons stay on the phone until you share them yourself. Do not say private things in them.
+- Internet is used only to look for and fetch updates from GitHub.
+- Banking and shop apps are not in the list.
 
 ## Status
 
-This is an early version. It was run on Android emulators (9, 11, 13 and 15), not yet on real phones or in a logged-in WhatsApp.
-If a button is not found on your phone, please [open an issue](https://github.com/Husnexa/Phone-Ustad/issues) with the phone's model.
+This is an early version. It was run on Android emulators (9, 13 and 15), not yet on many real phones or in a logged-in WhatsApp.
+Phone, camera, gallery and settings apps differ between brands, so a button can look a little different from the picture.
+If a step does not fit your phone, please [open an issue](https://github.com/Husnexa/Phone-Ustad/issues) with the phone's model.
 
 ## Technical details
 
-- **Finding the button:** resource id and known button names in four languages (English, Urdu, Hindi, Arabic) must agree or not contradict
-  (`core/Matcher.kt`). Class, tree place and screen position never decide alone: if two buttons fit equally, the app says it is not sure.
-- **Privacy:** labels on screen become a name from a fixed list (`core/Concept.kt`) or are dropped. Chats and
-  photos are stored only as "choose it yourself". Internet is used only to look for and fetch a new version from GitHub. The accessibility service
-  receives events only while a guide is recorded or played, only from the app of that lesson (`Apps.kt`), and never presses anything.
-  Banking and shop apps are not in the list. Numbers on a dial pad are never kept, nor which one was pressed. Recording and playing stop
-  on screens with a password field and on payment screens, and recording also stops during a call. Web pages are not read. Payment screens are recognised by their internal name, which was not checked on the real ones.
-- **Guide file:** a small strict format (`core/GuideFile.kt`); anything unexpected rejects the file.
-- **`standin/`** is a fake chat app for emulator tests. Its modes imitate other languages, layouts, a PIN page, a
-  permission question and faults. Only debug builds know it.
-
-### What was checked
-
-Checked against WhatsApp 2.27.1.71 without logging in: its real ids match the ones used here, and a guide
-recorded in English pointed at the right button on the Urdu welcome screen. Sending a photo in a logged-in
-WhatsApp has not been tested.
-
-Recorded and played in the real Android apps on emulators: alarm, timer, Wi-Fi, Bluetooth, text size, SMS, missed calls, new contact,
-calculator, taking a photo, sharing a photo, YouTube search, map search and web search in Chrome. Chrome and Google Photos do not report
-every tap, so there the app asks which button was pressed.
-
-Known limits: phone, camera, gallery and settings apps differ between brands, so a guide made on one brand can fail to find a button on
-another; then the app says so and plays the voice. Android 15 hides its Wi-Fi list from apps like this one, so the last step there is the learner's own. Translated button names were not compared with WhatsApp's own; some buttons never
-report a tap, then the app asks; `isAccessibilityTool` is not claimed, so Android 17 Advanced Protection
-blocks the service.
-
-Run on emulators with Android 9, 11, 13 and 15. Android 8 and real phones have not been tried.
+- **Lessons:** `core/Ready.kt` holds the steps, the text "steps" in `strings.xml` holds the words, `Pictures.kt` the pictures.
+- **The box** (`PanelBox.kt`) is an ordinary overlay window. Android only tells it that the screen was touched somewhere beside it, not where.
+  The box hides while the phone rings and closes after five minutes without use.
+- **Where the box is hidden:** the phone's settings, and some other pages such as Google's "new contact", take all boxes off the screen.
+  In apps that may do that (`Apps.hidesBoxes`) the voice goes on to the next step by itself.
+- **Voice:** the phone's own text-to-speech. For Punjabi in Urdu script, Pashto, Sindhi and Saraiki the box shows that language but the voice speaks
+  Urdu, because phones have no voice for them. When the phone has no voice for a language (often Persian), the words are only shown.
+- **Lesson file:** a small strict format with nothing but voice (`core/GuideFile.kt`); anything unexpected rejects the file. Files from 0.9 still open;
+  their voice is kept, their notes about buttons are passed over.
 
 ### Build
 
 JDK 17 and Android SDK 35, then `./gradlew :app:assembleDebug :app:testDebugUnitTest`.
 
-### Languages checked
+### Languages
 
-A guide recorded in English found the same button on the welcome screen of WhatsApp in all 62 of its languages
-(not logged in). The voice is the person's own recording, so it can be in any language. As a check, computer voices in 57
-languages were played through guides. No computer voice was available for Pashto, Sindhi, Saraiki or Balochi.
-
-The app's own text is in 18: English, Urdu, Roman Urdu, Punjabi (both scripts), Pashto, Sindhi, Saraiki, Hindi,
+The app is in 18: English, Urdu, Roman Urdu, Punjabi (both scripts), Pashto, Sindhi, Saraiki, Hindi,
 Bengali, Gujarati, Marathi, Tamil, Telugu, Kannada, Malayalam, Arabic, Persian. These were machine-written; native
 speakers have not read them yet, and Saraiki, Pashto and Sindhi need that most. To add one, copy
 `values/strings.xml` and add the language to `Lang.kt`.
@@ -112,9 +100,9 @@ speakers have not read them yet, and Saraiki, Pashto and Sindhi need that most. 
 ### Releases
 
 The app asks GitHub once a day for the latest release of
-`Husnexa/Phone-Ustad` and shows a notice. A release needs a tag such as `v0.9`, a higher `versionCode`, and one
+`Husnexa/Phone-Ustad` and shows a notice. A release needs a tag such as `v0.10`, a higher `versionCode`, and one
 `.apk` signed with the same key as before; anything else is refused. Name it exactly `Phone-Ustad.apk`: the QR code points to that name. To test against a local server, build with
-`-PtestCode=10 -PtestName=1.0 -PtestServer=http://10.0.2.2:8123/`.
+`-PtestCode=11 -PtestName=1.0 -PtestServer=http://10.0.2.2:8123/`.
 
 For a release, run `./gradlew :app:assembleRelease`. It is signed when `Awaz-Guide-Key/key.properties` (file, alias,
 password) and the key are in the user's home folder. They never belong in this repository.
@@ -125,4 +113,4 @@ Questions, problems, ideas or a better translation: email **[support@husnexa.pk]
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The button pictures are based on Google's [Material icons](https://github.com/google/material-design-icons), Apache License 2.0.

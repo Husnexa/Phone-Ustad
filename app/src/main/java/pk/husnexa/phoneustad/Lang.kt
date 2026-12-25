@@ -34,8 +34,6 @@ object Lang {
     /** For services, which have no screen of their own. */
     fun of(c: Context): Context = changes(c)?.let { c.createConfigurationContext(it) } ?: c
 
-    fun name(c: Context, b: Concept) = c.getString(R.string.concepts).split('|').getOrNull(b.ordinal)
-        ?: b.shown(c.resources.configuration.locales[0].let { if (it.script.isEmpty() || it.language != "pa") it.language.takeIf { l -> l != "ur" || c.resources.configuration.locales[0].script != "Latn" } ?: "en" else "${it.language}-${it.script}" })
     fun topic(c: Context, t: Topic) = c.getString(R.string.topics).split('|')[t.ordinal]
     fun lesson(c: Context, l: Lesson) = c.getString(R.string.lessons).split('|')[l.ordinal]
 }

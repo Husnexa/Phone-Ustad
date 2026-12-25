@@ -111,6 +111,8 @@ password) and the key are in the user's home folder. They never belong in this r
 
 Questions, problems, ideas or a better translation: email **[support@husnexa.pk](mailto:support@husnexa.pk)** or [open an issue](https://github.com/Husnexa/Phone-Ustad-Android/issues).
 
+Website: **[husnexa.pk/apps/phone-ustad-android](https://husnexa.pk/apps/phone-ustad-android/)**
+
 ## License
 
 [MIT](LICENSE). The button pictures are based on Google's [Material icons](https://github.com/google/material-design-icons), Apache License 2.0.

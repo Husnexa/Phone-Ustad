@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.awaz
+*.ammi
+*.keystore
+*.jks
+key.properties
+.idea/
+# Test files, not source
+Aazmaish/

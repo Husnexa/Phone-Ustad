@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- packageNames: only this app itself. While a guide is made or played, GuideService adds the app of that lesson,
+     so Android never sends events of any other app, such as a bank.
+     isAccessibilityTool is left out on purpose: claiming it falsely breaks Google's rules. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewClicked|typeWindowStateChanged|typeWindowContentChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackSpoken|feedbackVisual"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/service_about"
+    android:notificationTimeout="50"
+    android:packageNames="pk.husnexa.phoneustad" />

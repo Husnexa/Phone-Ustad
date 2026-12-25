@@ -1,6 +1,6 @@
-# Phone Ustad
+# Phone Ustad for Android
 
-Android app that teaches a parent or grandparent to use the phone, one thing at a time, with voice and pictures.
+An Android app that teaches a parent or grandparent to use the phone, one thing at a time, with voice and pictures.
 **Developed by M. Husnan**
 
 Install it, choose what you want to learn and press start. The real app opens, a green box says and shows which button to
